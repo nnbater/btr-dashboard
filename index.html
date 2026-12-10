@@ -25,12 +25,12 @@
   <img src="./icons/icon-192.png" alt="BTR">
   <h1>BTR TECHNICAL</h1>
   <a id="open" class="btn" href="#">Open dashboard</a>
-  <p>Opening your dashboard. It opens after you sign in to Grok Bot.</p>
+  <p>Opening your dashboard…</p>
 </main>
 <script>
-  // The dashboard is a private Grok Bot Page. This wrapper only gives it an icon and an app window,
-  // then hands over to it. Keep DASHBOARD_URL in sync with the Page's link.
-  var DASHBOARD_URL = "https://cursor.com/canvas/store-d89867c7-d99b-461a-873d-e6339fceddf4/08a15938-8187-44f3-8692-faa57e6ea14f";
+  // This wrapper only gives the dashboard an icon and an app window, then hands over to it
+  // (Cloudflare Worker with Google sign-in).
+  var DASHBOARD_URL = "https://btr-dash.btrtechnical.workers.dev/";
   document.getElementById("open").href = DASHBOARD_URL;
   if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").catch(function(){}); }
   setTimeout(function(){ location.replace(DASHBOARD_URL); }, 600);
